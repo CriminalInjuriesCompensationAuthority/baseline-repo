@@ -1,0 +1,48 @@
+name: Sync baseline
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 'Only this repo (org/name). Leave blank for every repo in repos.txt.'
+        required: false
+        type: string
+      dry_run:
+        description: 'Show what would change without pushing or opening PRs.'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Let git push using the token
+        run: gh auth setup-git
+        env:
+          GH_TOKEN: ${{ secrets.BASELINE_TOKEN }}
+
+      - name: Open baseline PRs
+        run: |
+          args=()
+          if [ -n "$REPO" ]; then args+=(--repo "$REPO"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node sync.js "${args[@]}"
+        env:
+          GH_TOKEN: ${{ secrets.BASELINE_TOKEN }}
+          REPO: ${{ inputs.repo }}
+          DRY_RUN: ${{ inputs.dry_run }}

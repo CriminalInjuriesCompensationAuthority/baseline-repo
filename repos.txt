@@ -1,0 +1,7 @@
+# Repos that receive the baseline. One per line: org/name [optional CODEOWNERS owners]
+# GitHub only honours CODEOWNERS teams from the same org as the repo, so repos outside
+# CriminalInjuriesCompensationAuthority need owners from their own org.
+#
+# CriminalInjuriesCompensationAuthority/example-repo
+# ministryofjustice/example-repo @ministryofjustice/example-team
+CriminalInjuriesCompensationAuthority/project-baseline-sandbox
