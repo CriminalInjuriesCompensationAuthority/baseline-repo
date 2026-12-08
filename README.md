@@ -44,8 +44,9 @@ Tagging a release here opens a PR on every repo listed in `repos.txt`. The targe
    CICA org).
 2. Add a repo secret `BASELINE_TOKEN`: a PAT or GitHub App token with `contents: write` and
    `pull requests: write` on every listed repo. The default `GITHUB_TOKEN` cannot write to other repos.
-3. Push a tag, for example `git tag v1.0.0 && git push origin v1.0.0`. The **Sync baseline** workflow
-   (`.github/workflows/sync.yml`) runs `sync.js`.
+3. Publish a GitHub Release (Releases → Draft a new release, with a new tag such as `v1.0.0`). The
+   **Sync baseline** workflow (`.github/workflows/sync.yml`) runs `sync.js`. Drafts and pre-releases do
+   not trigger it. Each PR links to the release notes, so write them as a changelog of the baseline.
 
 For each repo, `sync.js` clones it, runs `copy.js`, pushes a `baseline/<tag>` branch and opens a PR. It
 skips repos that are already up to date or already have that branch, and carries on if one repo fails

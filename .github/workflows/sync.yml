@@ -1,9 +1,9 @@
 name: Sync baseline
 
 on:
-  push:
-    tags:
-      - 'v*'
+  # Fires when a release is published (not for drafts or pre-releases).
+  release:
+    types: [released]
   workflow_dispatch:
     inputs:
       repo:
@@ -46,3 +46,5 @@ jobs:
           GH_TOKEN: ${{ secrets.BASELINE_TOKEN }}
           REPO: ${{ inputs.repo }}
           DRY_RUN: ${{ inputs.dry_run }}
+          BASELINE_VERSION: ${{ github.event.release.tag_name }}
+          BASELINE_RELEASE_URL: ${{ github.event.release.html_url }}

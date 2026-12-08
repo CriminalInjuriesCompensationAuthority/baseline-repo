@@ -97,8 +97,10 @@ const syncRepo = ({ slug, owners }) => {
 		);
 		run('git', ['push', '-u', 'origin', branch], { cwd: dir });
 
+		const releaseUrl = process.env.BASELINE_RELEASE_URL;
 		const body = [
 			`Applies baseline ${version}. Existing files were overwritten with the baseline versions.`,
+			...(releaseUrl ? ['', `Release notes: ${releaseUrl}`] : []),
 			'',
 			'Review the diff before merging. Repo-specific content in these files is replaced, for example',
 			'the section below the marker in `AGENTS.md`. Restore anything that should stay.'
