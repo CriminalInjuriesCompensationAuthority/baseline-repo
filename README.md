@@ -1,7 +1,7 @@
 # baseline-repo
 
 Base files (licence, security policy, lint/format config, hooks, etc.) to copy into a new or existing
-CICA Node.js repo. Nothing more: no CLI, no sync, no policies.
+CICA Node.js repo, by hand or as PRs opened by a tag (see below).
 
 ## Use
 
@@ -25,14 +25,14 @@ Placeholders filled in on copy: `{{REPO}}` (defaults to the target folder name),
 ## What's in `files/`
 
 `LICENSE`, `SECURITY.md`, `AGENTS.md`, `biome.json`, `.editorconfig`, `.gitignore`, `.gitattributes`,
-`.gitleaks.toml`, `.npmrc`, `.c8rc.json`, `.husky/`, `scripts/hooks/`, `.github/CODEOWNERS`.
+`.gitleaks.toml`, `.npmrc`, `.nvmrc`, `.c8rc.json`, `.husky/`, `scripts/hooks/`, `.github/CODEOWNERS`,
+`.github/dependabot.yml`.
 
-`package-scripts.json` is a reference list of npm scripts the hooks expect. Merge it into the target's
-`package.json` by hand; it is copied over for convenience.
+This first pass covers which files a repo should have. The contents of those files, `package.json`
+dependencies and scripts, Node version updates and the hooks are still to do.
 
 ## After copying
 
-- Install the dev tools the config expects (Biome, c8, Husky) and add the scripts from `package-scripts.json`.
 - Review `AGENTS.md` and add repo-specific guidance below the shared marker.
 - Check `CODEOWNERS` points at a team in the same org as the repo.
 

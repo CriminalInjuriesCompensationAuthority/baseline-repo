@@ -1,0 +1,26 @@
+# Dependabot config: npm and github-actions. Add a docker entry in repos that have a Dockerfile.
+# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    commit-message:
+      prefix: ":dependabot: github-actions"
+      include: "scope"
+    groups:
+      all-github-actions:
+        patterns:
+          - "*"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    commit-message:
+      prefix: ":dependabot: npm"
+      include: "scope"
+    groups:
+      all-npm:
+        patterns:
+          - "*"
