@@ -28,8 +28,33 @@ Placeholders filled in on copy: `{{REPO}}` (defaults to the target folder name),
 `.gitleaks.toml`, `.npmrc`, `.nvmrc`, `.c8rc.json`, `.husky/`, `scripts/hooks/`, `.github/CODEOWNERS`,
 `.github/dependabot.yml`.
 
-This first pass covers which files a repo should have. The contents of those files, `package.json`
-dependencies and scripts, Node version updates and the hooks are still to do.
+This first pass covers which files a repo should have. Still to do, in order:
+
+1. `package.json`: only `engines` is managed so far. Scripts and devDependencies are drafted in
+   `drafts/`. Open question: what to do with repos still on Jest or ESLint, which would get Biome and
+   the hooks.
+2. Node version updates (`.nvmrc`, `engines`, CI).
+3. The hooks, and anything else missing.
+4. `AGENTS.md` and other files with repo-specific content, which are currently overwritten.
+5. Review the tooling. Compare this copy-and-PR approach with Copier or similar template-update tools.
+
+## `package.json`
+
+`package-baseline.json` lists the `package.json` keys every repo should have. For now it only has
+`engines` (Node and npm versions), as a first test. `copy.js` merges those keys into the target's
+`package.json` and leaves everything else alone. Where a key already exists with a different value,
+the baseline value wins; `--no-overwrite` keeps the repo's value instead. A repo with no
+`package.json` is skipped and reported.
+
+The merge also supports `scripts` and `devDependencies` sections. A draft with the lint, hook and
+dev tool entries (devDependencies pinned to exact versions) is in
+`drafts/package-baseline.full.json`. Copy sections from it into `package-baseline.json` to turn them on.
+
+`sync.js` also runs `npm install --package-lock-only --ignore-scripts` when `package.json` changed
+and the repo has a `package-lock.json`, so the PR carries a matching lockfile. By hand, run
+`npm install` after copying.
+
+To change a version, edit `package-baseline.json` and publish a release.
 
 ## After copying
 

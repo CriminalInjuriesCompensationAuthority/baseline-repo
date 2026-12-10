@@ -6,6 +6,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { mergePackage } = require('./mergePackage');
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -57,4 +58,19 @@ for (const file of walk(sourceDir)) {
 	fs.mkdirSync(path.dirname(dest), { recursive: true });
 	fs.writeFileSync(dest, fill(fs.readFileSync(file, 'utf8')));
 	fs.chmodSync(dest, fs.statSync(file).mode);
+}
+
+const packageResult = mergePackage(targetDir, { dryRun, noOverwrite });
+if (packageResult.status === 'missing') {
+	console.log('skip     package.json (none in target, add one and re-run)');
+} else if (packageResult.status === 'unchanged') {
+	console.log('ok       package.json (already matches)');
+} else {
+	console.log(`${dryRun ? 'would update' : 'update  '} package.json`);
+	for (const change of packageResult.changes) {
+		console.log(`           ${change}`);
+	}
+	if (!dryRun) {
+		console.log('Run "npm install" to update the lockfile.');
+	}
 }

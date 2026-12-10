@@ -72,6 +72,13 @@ const syncRepo = ({ slug, owners }) => {
 		}
 		run('node', copyArgs);
 
+		// Keep the lockfile in step with the package.json changes. --ignore-scripts stops husky's
+		// prepare script (and any other lifecycle script) from running in CI.
+		const packageChanged = run('git', ['diff', '--name-only', '--', 'package.json'], { cwd: dir });
+		if (packageChanged && fs.existsSync(path.join(dir, 'package-lock.json'))) {
+			run('npm', ['install', '--package-lock-only', '--ignore-scripts'], { cwd: dir });
+		}
+
 		run('git', ['add', '-A'], { cwd: dir });
 		const changes = run('git', ['status', '--porcelain'], { cwd: dir });
 		if (!changes) {
